@@ -1,0 +1,28 @@
+# Copyright (C) 2026-2027 Vilniaus Blokas UAB, https://blokas.io/
+# Licensed under the MHX SDK License 1.0.
+# See LICENSE.md in the SDK root.
+
+cmake_minimum_required(VERSION 3.22)
+
+set(MHX_PROJECT_NAME running-status)
+set(MHX_PROJECT_UUID 12b01648-5286-44d8-9d0b-a8c7d8406767)
+set(MHX_PROJECT_USB_INPUTS 4)
+set(MHX_PROJECT_USB_OUTPUTS 4)
+set(MHX_PROJECT_TITLE "Running Status")
+
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_LIST_DIR)
+	project(${MHX_PROJECT_NAME} LANGUAGES C)
+	find_package(MHX CONFIG REQUIRED)
+else()
+	set(MHX_PROJECT_USB_INPUTS ${MHX_APP_USB_MIDI_INPUTS})
+	set(MHX_PROJECT_USB_OUTPUTS ${MHX_APP_USB_MIDI_OUTPUTS})
+endif()
+
+mhx_add_app(${MHX_PROJECT_NAME}
+	NAME "${MHX_PROJECT_TITLE}"
+	VERSION "0.1"
+	UUID "${MHX_PROJECT_UUID}"
+	USB_MIDI_INPUTS ${MHX_PROJECT_USB_INPUTS}
+	USB_MIDI_OUTPUTS ${MHX_PROJECT_USB_OUTPUTS}
+	DESCRIPTION "Send a short running status example on serial output A."
+	SOURCES "${CMAKE_CURRENT_LIST_DIR}/main.c")

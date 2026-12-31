@@ -1,0 +1,183 @@
+{
+  "format": 1,
+  "default_template": "octave-down",
+  "templates": [
+    {
+      "id": "octave-down",
+      "name": "Octave Down",
+      "description": "Forward MIDI on each serial and USB port. Press the button to cycle octaves.",
+      "sources": {
+        "cpp": "templates/cpp/octave-down",
+        "c": "templates/c/octave-down"
+      }
+    },
+    {
+      "id": "hello",
+      "name": "Hello World",
+      "description": "Log a greeting at startup and a message on each button press.",
+      "sources": {
+        "cpp": "templates/cpp/hello",
+        "c": "templates/c/hello"
+      }
+    },
+    {
+      "id": "midi-interface",
+      "name": "USB MIDI <-> Serial MIDI",
+      "description": "Bridge matching USB and serial MIDI ports in both directions.",
+      "sources": {
+        "cpp": "templates/cpp/midi-interface",
+        "c": "templates/c/midi-interface"
+      }
+    },
+    {
+      "id": "empty",
+      "name": "Empty",
+      "description": "Start with just the application entry point.",
+      "sources": {
+        "cpp": "templates/cpp/empty",
+        "c": "templates/c/empty"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "button-gestures",
+      "name": "Button gestures",
+      "description": "Recognize short presses, long presses and groups of clicks.",
+      "category": "Device",
+      "sources": {
+        "cpp": "examples/cpp/button-gestures",
+        "c": "examples/c/button-gestures"
+      }
+    },
+    {
+      "id": "serial-midi-thru",
+      "name": "Serial MIDI thru",
+      "description": "Forward each serial input to the output with the same letter.",
+      "category": "MIDI routing",
+      "sources": {
+        "cpp": "examples/cpp/serial-midi-thru",
+        "c": "examples/c/serial-midi-thru"
+      }
+    },
+    {
+      "id": "midi-route",
+      "name": "USB MIDI routing",
+      "description": "Swap USB A and D when both are available. Keep other cables unchanged.",
+      "category": "MIDI routing",
+      "sources": {
+        "cpp": "examples/cpp/midi-route",
+        "c": "examples/c/midi-route"
+      }
+    },
+    {
+      "id": "velocity-limit",
+      "name": "Velocity limiter",
+      "description": "Echo USB A with Note On velocity capped at 96.",
+      "category": "MIDI processing",
+      "sources": {
+        "cpp": "examples/cpp/velocity-limit",
+        "c": "examples/c/velocity-limit"
+      }
+    },
+    {
+      "id": "transpose",
+      "name": "Live transpose",
+      "description": "Toggle an octave shift on USB A while keeping held notes at their original pitch.",
+      "category": "MIDI processing",
+      "sources": {
+        "cpp": "examples/cpp/transpose"
+      }
+    },
+    {
+      "id": "hello",
+      "name": "Console echo",
+      "description": "Read lines from the console and echo them back.",
+      "category": "Console",
+      "sources": {
+        "c": "examples/c/hello"
+      }
+    },
+    {
+      "id": "logging",
+      "name": "Logging",
+      "description": "Try log levels, binary data and bursts of messages.",
+      "category": "Console",
+      "sources": {
+        "c": "examples/c/logging"
+      }
+    },
+    {
+      "id": "led-demo",
+      "name": "LED controls",
+      "description": "Use console commands to select LEDs and control their state.",
+      "category": "Device",
+      "sources": {
+        "c": "examples/c/led-demo"
+      }
+    },
+    {
+      "id": "event-loop",
+      "name": "Event loop",
+      "description": "Combine MIDI routing, console input, button events and timers in one loop.",
+      "category": "Device",
+      "sources": {
+        "c": "examples/c/event-loop"
+      }
+    },
+    {
+      "id": "scheduled-output",
+      "name": "Scheduled output",
+      "description": "Send a 125 BPM MIDI clock on serial output A.",
+      "category": "MIDI timing",
+      "sources": {
+        "c": "examples/c/scheduled-output"
+      }
+    },
+    {
+      "id": "running-status",
+      "name": "Running status",
+      "description": "Send Control Change messages and clock ticks with serial running status.",
+      "category": "MIDI encoding",
+      "sources": {
+        "c": "examples/c/running-status"
+      }
+    },
+    {
+      "id": "clear-on-install",
+      "name": "Launch counter",
+      "description": "Save a launch count and clear it on each installation.",
+      "category": "Storage",
+      "sources": {
+        "c": "examples/c/clear-on-install"
+      }
+    },
+    {
+      "id": "preset",
+      "name": "Preset migration",
+      "description": "Build two app versions and migrate a saved velocity limit between them.",
+      "category": "Storage",
+      "sources": {
+        "c": "examples/c/preset"
+      }
+    },
+    {
+      "id": "cpp-self-test",
+      "name": "C++ self-test",
+      "description": "Check event handlers, gesture timing and containers without MIDI cables.",
+      "category": "Tests",
+      "sources": {
+        "cpp": "examples/cpp/cpp-self-test"
+      }
+    },
+    {
+      "id": "midi-self-test",
+      "name": "MIDI self-test",
+      "description": "Check MIDI messages and codecs without MIDI cables.",
+      "category": "Tests",
+      "sources": {
+        "c": "examples/c/midi-self-test"
+      }
+    }
+  ]
+}

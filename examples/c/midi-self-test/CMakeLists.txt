@@ -1,0 +1,28 @@
+# Copyright (C) 2026-2027 Vilniaus Blokas UAB, https://blokas.io/
+# Licensed under the MHX SDK License 1.0.
+# See LICENSE.md in the SDK root.
+
+cmake_minimum_required(VERSION 3.22)
+
+set(MHX_PROJECT_NAME midi-self-test)
+set(MHX_PROJECT_UUID 72af34f7-7320-4d35-aa51-36dcd4706ed8)
+set(MHX_PROJECT_USB_INPUTS 4)
+set(MHX_PROJECT_USB_OUTPUTS 4)
+set(MHX_PROJECT_TITLE "MIDI Self-Test")
+
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_LIST_DIR)
+	project(${MHX_PROJECT_NAME} LANGUAGES C)
+	find_package(MHX CONFIG REQUIRED)
+else()
+	set(MHX_PROJECT_USB_INPUTS ${MHX_APP_USB_MIDI_INPUTS})
+	set(MHX_PROJECT_USB_OUTPUTS ${MHX_APP_USB_MIDI_OUTPUTS})
+endif()
+
+mhx_add_app(${MHX_PROJECT_NAME}
+	NAME "${MHX_PROJECT_TITLE}"
+	VERSION "0.1"
+	UUID "${MHX_PROJECT_UUID}"
+	USB_MIDI_INPUTS ${MHX_PROJECT_USB_INPUTS}
+	USB_MIDI_OUTPUTS ${MHX_PROJECT_USB_OUTPUTS}
+	DESCRIPTION "Check MIDI events and codecs in memory, without sending MIDI."
+	SOURCES "${CMAKE_CURRENT_LIST_DIR}/main.c")

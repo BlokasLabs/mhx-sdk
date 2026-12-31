@@ -1,0 +1,8 @@
+/build/
+/.mhx/
+/examples/build/
+/examples/.mhx/
+/examples/*/*/build/
+/examples/*/*/.mhx/
+/templates/*/*/build/
+/templates/*/*/.mhx/

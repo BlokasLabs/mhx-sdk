@@ -1,0 +1,15 @@
+# MHX build output and local SDK settings
+/build/
+/.mhx/
+
+# Editor backups and temporary files
+*~
+*.swp
+*.swo
+*.tmp
+
+# macOS and Windows metadata
+.DS_Store
+._*
+Thumbs.db
+[Dd]esktop.ini
