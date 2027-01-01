@@ -8,19 +8,22 @@ supplies the device APIs, startup code, prebuilt library and CMake package.
 
 ## Start an app
 
-For the **0.1.0-1 beta**, install the matching `mhx` command-line utility
-from Blokas. Open a terminal and check that `mhx version` works.
-You can build an app without a Midihub.
-
-If the public catalog doesn't yet include the separate MHX Runtime, use
-the signed release mirror for your beta. Add `--offline DIR` to each
-`mhx dev setup` and `mhx dev run` command, including previews. Replace
-`DIR` with the directory containing `manifest.json`.
+**MHX SDK 0.1.0-2** works with `mhx` and MHX Runtime 0.1.0-1.
+Install the `mhx` command-line utility from Blokas and check that
+`mhx version` works. You can build an app without a Midihub.
 
 Run `mhx dev setup` to install the [development environment](docs/README.md#development-environment).
 If you cloned this repository, use `mhx dev setup --sdk-source .` from its
 root to [build with your checkout](CONTRIBUTING.md#build-from-a-checkout).
 Check the installation with `mhx dev doctor`.
+
+If you already use a published SDK, run `mhx dev update` to update the
+default for new apps. Existing projects keep their version pins. Run
+`mhx dev update --project` inside a project to update its pins. This
+leaves your source files intact, including any code copied from a template.
+
+To use a signed offline mirror, add `--offline DIR` to setup, update and
+run commands. Replace `DIR` with the directory containing `manifest.json`.
 
 In a directory where you keep your own projects, run
 
