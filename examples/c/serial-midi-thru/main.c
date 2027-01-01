@@ -4,11 +4,13 @@
  * See LICENSE.md in the SDK root.
  */
 
+#include <mhx-runtime/log.h>
 #include <mhx-runtime/serial_midi.h>
 #include <mhx-runtime/wait.h>
 
 int main(void)
 {
+	mhx_log_info("Forwarding each serial MIDI input to its matching output.");
 	mhx_serial_midi_input_t items[64];
 	for (;;)
 	{

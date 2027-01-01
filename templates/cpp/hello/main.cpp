@@ -11,7 +11,7 @@ struct Hello : mhx::App
 	void on_start()
 	{
 		mhx::set_all_usb_inputs_backpressure_us(mhx::time::ms(5));
-		mhx::log::info("Hello from " MHX_APP_NAME);
+		mhx::log::info("Hello from %s! Press the Midihub button.", MHX_APP_NAME);
 	}
 
 	void on_button_press()

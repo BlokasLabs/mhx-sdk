@@ -13,7 +13,7 @@ int main(void)
 {
 	if (MHX_APP_USB_MIDI_INPUTS && mhx_usb_midi_set_all_inputs_backpressure_us(MHX_MS(5)))
 		return 1;
-	mhx_log_info("Hello from " MHX_APP_NAME);
+	mhx_log_info("Hello from %s! Press the Midihub button.", MHX_APP_NAME);
 	for (;;)
 	{
 		mhx_events_t ready = mhx_wait_forever(MHX_BUTTON_EDGES | MHX_STOP_REQUESTED);

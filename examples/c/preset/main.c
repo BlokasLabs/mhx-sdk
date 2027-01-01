@@ -7,6 +7,7 @@
 /* Each USB cable echoes to itself. Save the velocity ceiling with 's'.
    Version 2 adds an adjustable floor without changing the preset ID. */
 #include <mhx-runtime/console.h>
+#include <mhx-runtime/log.h>
 #include <mhx/midi_output.h>
 #include <mhx/midi_reader.h>
 #include <mhx-runtime/usb_midi.h>
@@ -71,6 +72,16 @@ static void report(const char *state)
 		mhx_console_try_write(text, n);
 }
 
+static int save_step(void)
+{
+	int result = mhx_storage_step();
+	if (result == 1)
+		mhx_log_info("Preset saved.");
+	else if (result < 0)
+		mhx_log_error("Could not save the preset.");
+	return result;
+}
+
 static mhx_usb_midi_event_reader_t s_reader;
 static mhx_midi_event_t            s_output;
 static bool                        s_pending;
@@ -118,6 +129,12 @@ int main(void)
 		floor_velocity() > s_preset.ceiling || s_preset.ceiling > 127)
 		return 1;
 	bool saving = false;
+	mhx_log_info(
+		"Preset v%d velocity range %u-%u. In 'mhx console', use +/- to edit and s to save.",
+		PRESET_VERSION,
+		floor_velocity(),
+		(unsigned)s_preset.ceiling
+	);
 	report("ready");
 	for (;;)
 	{
@@ -136,7 +153,7 @@ int main(void)
 			if (!saving)
 				return 0;
 			do
-				n = mhx_storage_step();
+				n = save_step();
 			while (!n);
 			return n < 0;
 		}
@@ -160,7 +177,10 @@ int main(void)
 			if (c == 's' && !saving)
 			{
 				if (mhx_storage_begin_write(PRESET, &s_preset, sizeof(s_preset)))
+				{
+					mhx_log_error("Could not start saving the preset.");
 					return 1;
+				}
 				saving = true;
 			}
 			if (c != 's')
@@ -168,7 +188,7 @@ int main(void)
 		}
 		if (saving)
 		{
-			int result = mhx_storage_step();
+			int result = save_step();
 			if (result < 0)
 				return 1;
 			if (result == 1)

@@ -37,10 +37,13 @@ goes to USB B, and so on for every port with a matching output.
 Connect a Midihub and run `mhx dev run octave-down --dry-run` to preview
 the installation. Installing Octave Down can replace the current app and
 may prompt you to switch or upgrade the firmware. After reviewing the preview, run
-`mhx dev run octave-down --no-follow` to install and start the app.
+`mhx dev run octave-down` to install the app and follow its logs.
+You should see `Octave shift is -1. Press the button to change it.`
 
-Play note 60. It starts one octave down at 48. Press the button between
-notes to hear 36, 72, 60 and then 48 again. Edit the sequence in
+Play note 60. It starts one octave down at 48. Press the Midihub button
+between notes to hear 36, 72, 60 and then 48 again. Each press logs the
+new octave shift. Press Ctrl+C to stop following the logs and leave the
+app running. Edit the sequence in
 `octave-down/main.cpp` to try different octave shifts.
 
 ```cpp

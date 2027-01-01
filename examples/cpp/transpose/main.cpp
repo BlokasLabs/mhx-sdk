@@ -14,6 +14,14 @@ struct Transpose : mhx::MidiApp
 	mhx::NoteTracker<128> m_held;
 	bool                  m_octave_up = false;
 
+	void on_start()
+	{
+		if (!mhx::usb_inputs() || !mhx::usb_outputs())
+			mhx::log::warn("Transpose needs USB A input and output.");
+		else
+			mhx::log::info("Play notes on USB A. Press the button to shift them up an octave.");
+	}
+
 	void on_button_press()
 	{
 		m_octave_up = !m_octave_up;

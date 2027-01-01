@@ -9,6 +9,11 @@
 // Forward complete MIDI messages from each serial input to the matching output.
 struct Thru : mhx::MidiApp
 {
+	void on_start()
+	{
+		mhx::log::info("Forwarding each serial MIDI input to its matching output.");
+	}
+
 	void on_midi(mhx::MidiEvent event)
 	{
 		if (event.port() < mhx::SerialA + mhx::serial_outputs())

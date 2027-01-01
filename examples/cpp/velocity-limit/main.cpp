@@ -9,10 +9,20 @@
 // Limit the attack velocity of notes on USB A. Leave releases and other messages alone.
 struct VelocityLimit : mhx::MidiApp
 {
+	static constexpr int VELOCITY_LIMIT = 96;
+
+	void on_start()
+	{
+		if (!mhx::usb_inputs() || !mhx::usb_outputs())
+			mhx::log::warn("The velocity limiter needs USB A input and output.");
+		else
+			mhx::log::info("Echoing USB A with Note On velocity capped at %d.", VELOCITY_LIMIT);
+	}
+
 	void on_midi(mhx::NoteOnEvent note)
 	{
-		if (note.velocity() > 96)
-			note.set_velocity(96);
+		if (note.velocity() > VELOCITY_LIMIT)
+			note.set_velocity(VELOCITY_LIMIT);
 		forward(note);
 	}
 

@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include <mhx/midi_output.h>
 #include <mhx/midi_reader.h>
+#include <mhx-runtime/log.h>
 #include <mhx-runtime/serial_midi.h>
 #include <mhx-runtime/usb_midi.h>
 #include <mhx-runtime/wait.h>
@@ -93,6 +94,10 @@ static int serial_midi_to_usb(void)
 
 int main(void)
 {
+	if (!MHX_APP_USB_MIDI_INPUTS && !MHX_APP_USB_MIDI_OUTPUTS)
+		mhx_log_warn("The MIDI interface needs at least one USB MIDI port.");
+	else
+		mhx_log_info("Bridging USB and serial MIDI ports with matching letters.");
 	for (;;)
 	{
 		bool         usb_pending = s_usb_next < s_usb_count;

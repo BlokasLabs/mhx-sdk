@@ -22,6 +22,13 @@ To choose a language, add `--language cpp` or `--language c` to either
 Use `mhx dev examples --json` to find the absolute source directories
 for each language. Treat the installed SDK as read-only.
 
+Preview the installation with `mhx dev run my-limiter --dry-run`.
+Run `mhx dev run my-limiter` to install the example and follow its logs.
+The startup message shows the velocity limit. Send notes on USB A and
+use `mhx midi monitor -p usb-a --events` in another terminal to compare
+input and output velocities. Press Ctrl+C to stop following the logs
+and leave the app running.
+
 Run `mhx dev configure my-limiter` to see the project's targets and output
 paths. A project created with `--example preset` builds two targets,
 `<name>-v1` and `<name>-v2`, which share the new UUID for storage migration.
@@ -40,6 +47,10 @@ mhx dev run --target button-gestures
 
 Running an app replaces the installed app on the selected device. The build
 step works offline. Omit `--target` from `mhx dev build` to build every example.
+
+Use `mhx logs` to see startup messages and changes such as button presses
+or a completed preset save. For interactive examples, open `mhx console`
+in another terminal to send commands and see replies.
 
 ## Compare C++ and C
 

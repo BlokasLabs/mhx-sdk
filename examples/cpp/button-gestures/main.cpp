@@ -14,6 +14,11 @@ struct Buttons : mhx::App
 		.m_click_gap_us = mhx::time::ms(250)
 	};
 
+	void on_start()
+	{
+		mhx::log::info("Tap, double-tap or hold the Midihub button.");
+	}
+
 	void on_button_short_press()
 	{
 		mhx::log::info("Short press");

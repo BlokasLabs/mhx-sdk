@@ -6,6 +6,7 @@
 
 #include <errno.h>
 #include <mhx/midi_output.h>
+#include <mhx-runtime/log.h>
 #include <mhx-runtime/serial_midi.h>
 #include <mhx-runtime/wait.h>
 
@@ -59,6 +60,7 @@ int main(void)
 			return 0;
 	}
 	s_started = true;
+	mhx_log_info("Sending MIDI Clock at 125 BPM on serial output A.");
 
 	const mhx_midi_event_t clock = mhx_midi_clock(OUTPUT);
 	for (;;)

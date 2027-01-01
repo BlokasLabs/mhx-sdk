@@ -87,6 +87,9 @@ Keep the literal `set()` lines for `MHX_PROJECT_NAME`, `MHX_PROJECT_UUID`,
 `MHX_PROJECT_TITLE` on separate, unindented lines so `mhx dev new` can
 customize them. Include each example in the [group build](examples/CMakeLists.txt).
 Keep templates minimal and explain essential behavior in the example source.
+Give each example a short startup message that tells the user what to try.
+Log changes such as a new setting or a completed save. Keep routine MIDI
+messages and timer ticks out of the app log.
 
 List every public file in the `files` array of [sdk.json](sdk.json), including
 `projects.json` and the shared [templates/.gitignore](templates/.gitignore).
@@ -102,7 +105,10 @@ Build the [examples](examples/README.md#build-from-a-checkout) in your working c
 template changes, create a fresh app for each affected language. Each
 template has a dedicated `main.cpp` for C++20 and `main.c` for C11.
 Use `mhx dev new test-cpp` and `mhx dev new test-c --language c`
-to check the two Octave Down starters. Play note 60 on serial A and USB B.
+to check the two Octave Down starters. Run each with `mhx dev run` from its
+project directory. Check that the log shows an initial shift of `-1` and
+one new shift per button press (`-2`, `1`, `0`, then `-1` again).
+Play note 60 on serial A and USB B.
 Check that each matching output plays 48. Press the button while holding
 the notes and release them. Both releases should still target 48. Play
 again to get 36, then press the button between notes to get 72, 60 and 48.

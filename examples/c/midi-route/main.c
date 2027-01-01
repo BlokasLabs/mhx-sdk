@@ -4,15 +4,19 @@
  * See LICENSE.md in the SDK root.
  */
 
+#include <mhx-runtime/log.h>
 #include <mhx-runtime/usb_midi.h>
 #include <mhx-runtime/wait.h>
+#include <stdbool.h>
+
+static const bool SWAP_A_D = MHX_APP_USB_MIDI_INPUTS >= 4 && MHX_APP_USB_MIDI_OUTPUTS >= 4;
 
 /* In GDB, "break route_event" stops before the incoming cable is changed.
    Swap A and D if both exist, preserving CIN, padding and every other cable. */
 __attribute__((noinline)) static void route_event(mhx_usb_midi_packet_t *packet)
 {
 	unsigned cable = mhx_usb_midi_cable(packet);
-	if (MHX_APP_USB_MIDI_INPUTS < 4 || MHX_APP_USB_MIDI_OUTPUTS < 4)
+	if (!SWAP_A_D)
 		return;
 	if (cable == 0)
 		mhx_usb_midi_set_cable(packet, 3);
@@ -22,6 +26,13 @@ __attribute__((noinline)) static void route_event(mhx_usb_midi_packet_t *packet)
 
 int main(void)
 {
+	if (!MHX_APP_USB_MIDI_INPUTS || !MHX_APP_USB_MIDI_OUTPUTS)
+		mhx_log_warn("USB MIDI routing needs at least one input and one output.");
+	else if (SWAP_A_D)
+		mhx_log_info("Routing USB A to D and D to A. Other ports keep their letters.");
+	else
+		mhx_log_info("Forwarding USB MIDI to matching outputs without swapping ports.");
+
 	if (!MHX_APP_USB_MIDI_INPUTS)
 		return 0;
 	const unsigned        outputs = MHX_APP_USB_MIDI_OUTPUTS;

@@ -5,6 +5,7 @@
  */
 
 /* A counter that survives ordinary launches, reset on each fresh install. */
+#include <mhx-runtime/log.h>
 #include <mhx-runtime/storage.h>
 #include <mhx-runtime/wait.h>
 #include <stdio.h>
@@ -20,6 +21,7 @@ int main(void)
 	++launches;
 	if (mhx_storage_write(0, &launches, sizeof(launches)))
 		return 1;
+	mhx_log_info("Launch %lu since installation.", (unsigned long)launches);
 	for (;;)
 	{
 		printf("Launch %lu since installation\r\n", (unsigned long)launches);

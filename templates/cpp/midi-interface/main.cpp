@@ -54,6 +54,11 @@ int main()
 		s_to_serial{mhx::MidiInput::Usb, mhx::UsbA, mhx::SerialA, mhx::serial_outputs(), {}};
 	static Route s_to_usb{mhx::MidiInput::Serial, mhx::SerialA, mhx::UsbA, mhx::usb_outputs(), {}};
 
+	if (!mhx::usb_inputs() && !mhx::usb_outputs())
+		mhx::log::warn("The MIDI interface needs at least one USB MIDI port.");
+	else
+		mhx::log::info("Bridging USB and serial MIDI ports with matching letters.");
+
 	for (;;)
 	{
 		mhx::MidiWait wait;

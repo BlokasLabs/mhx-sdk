@@ -9,6 +9,7 @@
 #include <stdio.h>
 #include <mhx-runtime/button.h>
 #include <mhx-runtime/console.h>
+#include <mhx-runtime/log.h>
 #include <mhx/midi_output.h>
 #include <mhx/midi_reader.h>
 #include <mhx-runtime/serial_midi.h>
@@ -141,6 +142,7 @@ int main(void)
 		(MHX_APP_USB_MIDI_INPUTS && mhx_usb_midi_set_rx_timestamps(false)))
 		return 1;
 	s_serial_midi_reader.data_only = s_usb_reader.data_only = true;
+	mhx_log_info("Bridging USB and serial MIDI. Run 'mhx console' for timing and button activity.");
 	uint32_t next = mhx_time_loop_us() + PERIOD_US;
 	bool     console_open = mhx_console_open();
 	s_report_requested = console_open;
@@ -206,7 +208,10 @@ int main(void)
 				if (edge.flags & MHX_BUTTON_RESYNC)
 					++s_resyncs;
 				else if (edge.pressed)
+				{
 					++s_presses;
+					mhx_log_info("Button press %u", s_presses);
+				}
 				else
 					++s_releases;
 				s_report_requested = true;

@@ -14,9 +14,15 @@ struct OctaveDown : mhx::MidiApp
 	mhx::NoteTracker<128> m_held;
 	unsigned              m_step = 0;
 
+	void on_start()
+	{
+		mhx::log::info("Octave shift is %d. Press the button to change it.", OCTAVES[m_step]);
+	}
+
 	void on_button_press()
 	{
 		m_step = (m_step + 1) % (sizeof(OCTAVES) / sizeof(OCTAVES[0]));
+		mhx::log::info("Octave shift is now %d.", OCTAVES[m_step]);
 	}
 
 	void on_midi(mhx::NoteOnEvent input)

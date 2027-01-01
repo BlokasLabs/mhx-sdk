@@ -6,14 +6,21 @@
 
 #include <mhx/midi_output.h>
 #include <mhx/midi_reader.h>
+#include <mhx-runtime/log.h>
 #include <mhx-runtime/wait.h>
 #include <errno.h>
+
+static const int VELOCITY_LIMIT = 96;
 
 // Echo USB A back to USB A, limiting only the attack velocity of Note On messages.
 int main(void)
 {
 	if (!MHX_APP_USB_MIDI_INPUTS || !MHX_APP_USB_MIDI_OUTPUTS)
+	{
+		mhx_log_warn("The velocity limiter needs USB A input and output.");
 		return 0;
+	}
+	mhx_log_info("Echoing USB A with Note On velocity capped at %d.", VELOCITY_LIMIT);
 
 	mhx_usb_midi_event_reader_t reader = {.data_only = true};
 	for (;;)
@@ -36,8 +43,8 @@ int main(void)
 			continue;
 
 		// The classifier treats Note On with zero velocity as a release.
-		if (mhx_midi_classify(&event) == MHX_MIDI_NOTE_ON && event.data[2] > 96)
-			event.data[2] = 96;
+		if (mhx_midi_classify(&event) == MHX_MIDI_NOTE_ON && event.data[2] > VELOCITY_LIMIT)
+			event.data[2] = VELOCITY_LIMIT;
 
 		// Keep the event until the USB output accepts it or the app stops.
 		while ((n = mhx_midi_send_event(&event)) == -EAGAIN)

@@ -7,6 +7,7 @@
 #include <mhx/midi_output.h>
 #include <mhx/midi_reader.h>
 #include <mhx-runtime/button.h>
+#include <mhx-runtime/log.h>
 #include <mhx-runtime/wait.h>
 #include <errno.h>
 #include <string.h>
@@ -100,6 +101,7 @@ static int process(output_t *out, bool usb)
 int main(void)
 {
 	output_t serial = {0}, usb = {0};
+	mhx_log_info("Octave shift is %d. Press the button to change it.", OCTAVES[s_step]);
 	for (;;)
 	{
 		mhx_events_t from_serial = serial.blocked ? serial.blocked : MHX_SERIAL_MIDI_READABLE;
@@ -118,8 +120,13 @@ int main(void)
 
 		mhx_button_edge_t edge;
 		while (mhx_button_read_edge(&edge) > 0)
+		{
 			if (edge.pressed && !(edge.flags & MHX_BUTTON_RESYNC))
+			{
 				s_step = (s_step + 1) % (sizeof(OCTAVES) / sizeof(OCTAVES[0]));
+				mhx_log_info("Octave shift is now %d.", OCTAVES[s_step]);
+			}
+		}
 
 		if ((serial_pending || (ready & from_serial)) && process(&serial, false) < 0)
 			return 1;

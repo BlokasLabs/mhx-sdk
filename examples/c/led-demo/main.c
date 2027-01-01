@@ -6,12 +6,14 @@
 
 #include <mhx-runtime/console.h>
 #include <mhx-runtime/led.h>
+#include <mhx-runtime/log.h>
 #include <mhx-runtime/wait.h>
 #include <stdio.h>
 
 int main(void)
 {
 	uint16_t leds = MHX_LED_MASK_STATUS;
+	mhx_log_info("Run 'mhx console' and press 1 or 0 to turn the Status LED on or off.");
 	setvbuf(stdout, NULL, _IONBF, 0);
 	printf(
 		"LED demo (Status selected)\r\n"

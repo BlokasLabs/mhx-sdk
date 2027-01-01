@@ -60,6 +60,7 @@ static void process_edge(const mhx_button_edge_t *edge)
 
 int main(void)
 {
+	mhx_log_info("Tap, double-tap or hold the Midihub button.");
 	const mhx_events_t interests = MHX_BUTTON_EDGES | MHX_STOP_REQUESTED;
 	for (;;)
 	{

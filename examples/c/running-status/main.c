@@ -60,9 +60,11 @@ static unsigned run_demo(void)
 		mhx_serial_midi_get_state(OUTPUT, &state) ||
 		(MHX_APP_USB_MIDI_INPUTS && mhx_usb_midi_set_all_inputs_backpressure_us(MHX_MS(5))))
 		return __LINE__;
-	mhx_log_info("running-status READY");
-	if (!state.isolated)
+	if (state.isolated)
+		mhx_log_info("running-status READY");
+	else
 	{
+		mhx_log_info("running-status READY. Press the button or type r in 'mhx console'.");
 		int trigger = wait_for_trigger();
 		if (trigger <= 0)
 			return trigger < 0 ? __LINE__ : 0;

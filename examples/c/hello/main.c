@@ -17,7 +17,7 @@ int main(void)
 	setvbuf(stdout, NULL, _IONBF, 0);
 	setvbuf(stderr, NULL, _IONBF, 0);
 	printf("Hello from MHX userspace!\r\n");
-	fprintf(stderr, "Hello from MHX stderr!\n");
+	fprintf(stderr, "Hello from MHX stderr! Type a line in 'mhx console' to echo it back.\n");
 	/* Accept CR, LF and CRLF from ordinary terminals. Waiting on both
 	   events lets mhx stop wake the app even with no console input. */
 	char   line[128];
